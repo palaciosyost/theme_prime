@@ -6,7 +6,11 @@ import { after, ANIMATE, before, SNIPPET_SPECIFIC_END, VERTICAL_ALIGNMENT } from
 import { Plugin } from "@html_editor/plugin";
 import { withSequence } from "@html_editor/utils/resource";
 import { registry } from "@web/core/registry";
-import { BaseWebsiteBackgroundOption } from "@website/builder/plugins/options/background_option";
+import * as backgroundOption from "@website/builder/plugins/options/background_option";
+
+// Older Odoo 19 builds export this component as WebsiteBackgroundOption.
+const BaseWebsiteBackgroundOption =
+    backgroundOption.BaseWebsiteBackgroundOption ?? backgroundOption.WebsiteBackgroundOption;
 
 export class TpBgImageOption extends BaseWebsiteBackgroundOption {
     static selector = ".tp-editor-bg-image, .tp-editor-background-image";

@@ -153,13 +153,13 @@
                                         <div t-attf-class="col tp-product-item tp-product-item-grid-#{_config_product_item.get('style')}" t-att-data-product-template-id="product.id" t-foreach="products" t-as="product">
                                             <t t-call="{{ 'theme_prime.product_item_grid_%s' % _config_product_item.get('style') }}">
                                                 <t t-set="template_price_vals" t-value="get_product_prices(product)"/>
-                                                <t t-set="ribbon" t-value="product._get_ribbon(price_vals=template_price_vals, auto_assign_ribbons=auto_assign_ribbons, variant=product_variants[product])"/>
-                                                <t t-set="product_ptavs_data" t-value="previewed_attribute_values[product.id]"/>
+                                                <t t-set="variant" t-value="request.env['product.product'].browse(product._get_first_possible_variant_id())"/>
+                                                <t t-set="ribbon" t-value="product._get_ribbon(price_vals=template_price_vals, auto_assign_ribbons=auto_assign_ribbons, variant=(product_variants or {}).get(product, variant))"/>
+                                                <t t-set="product_ptavs_data" t-value="(previewed_attribute_values or {}).get(product.id)"/>
                                                 <t t-if="product_ptavs_data">
                                                     <t t-set="product_ptavs" t-value="product_ptavs_data.get('ptavs_data')"/>
                                                 </t>
 
-                                                <t t-set="variant" t-value="request.env['product.product'].browse(product._get_first_possible_variant_id())"/>
                                                 <t t-if="variant and variant.image_128" t-set="all_images_list" t-value="variant._get_images()"/>
                                                 <t t-else="" t-set="all_images_list" t-value="product._get_images()"/>
                                                 <t t-set="primary_image_holder" t-value="(all_images_list[:1]+[product])[0]"/>
@@ -172,13 +172,13 @@
                                         <div class="col-12 tp-product-item tp-product-list-item my-2 my-md-0" t-att-data-product-template-id="product.id" t-foreach="products" t-as="product">
                                             <t t-call="theme_prime.product_item_list_1">
                                                 <t t-set="template_price_vals" t-value="get_product_prices(product)"/>
-                                                <t t-set="ribbon" t-value="product._get_ribbon(price_vals=template_price_vals, auto_assign_ribbons=auto_assign_ribbons, variant=product_variants[product])"/>
-                                                <t t-set="product_ptavs_data" t-value="previewed_attribute_values[product.id]"/>
+                                                <t t-set="variant" t-value="request.env['product.product'].browse(product._get_first_possible_variant_id())"/>
+                                                <t t-set="ribbon" t-value="product._get_ribbon(price_vals=template_price_vals, auto_assign_ribbons=auto_assign_ribbons, variant=(product_variants or {}).get(product, variant))"/>
+                                                <t t-set="product_ptavs_data" t-value="(previewed_attribute_values or {}).get(product.id)"/>
                                                 <t t-if="product_ptavs_data">
                                                     <t t-set="product_ptavs" t-value="product_ptavs_data.get('ptavs_data')"/>
                                                 </t>
 
-                                                <t t-set="variant" t-value="request.env['product.product'].browse(product._get_first_possible_variant_id())"/>
                                                 <t t-if="variant and variant.image_128" t-set="all_images_list" t-value="variant._get_images()"/>
                                                 <t t-else="" t-set="all_images_list" t-value="product._get_images()"/>
                                                 <t t-set="primary_image_holder" t-value="(all_images_list[:1]+[product])[0]"/>

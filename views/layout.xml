@@ -56,13 +56,10 @@
         <xpath expr="//span[@t-field='submenu.name']/.." position="attributes">
             <attribute name="t-attf-style">#{submenu.dr_is_highlight_menu and 'background-color: %s; color: %s;' % (submenu.dr_highlight_menu_bg_color, submenu.dr_highlight_menu_text_color) or ''}</attribute>
         </xpath>
-        <xpath expr="//span[@t-field='submenu.name']" position="replace">
-            <span>
-                <span t-field="submenu.name"/>
-                <span t-if="submenu.dr_menu_label_id" class="tp-menu-label" t-attf-style="background-color: #{submenu.dr_menu_label_id.background_color}; color: #{submenu.dr_menu_label_id.text_color}">
-                    <span t-field="submenu.dr_menu_label_id.name"/>
-                    <div class="before" t-attf-style="border-color: #{submenu.dr_menu_label_id.background_color};"/>
-                </span>
+        <xpath expr="//a[@role='menuitem' and not(@data-bs-toggle)]/span[@t-field='submenu.name']" position="after">
+            <span t-if="submenu.dr_menu_label_id" class="tp-menu-label" t-attf-style="background-color: #{submenu.dr_menu_label_id.background_color}; color: #{submenu.dr_menu_label_id.text_color}">
+                <span t-field="submenu.dr_menu_label_id.name"/>
+                <div class="before" t-attf-style="border-color: #{submenu.dr_menu_label_id.background_color};"/>
             </span>
         </xpath>
         <xpath expr="//a[@data-bs-toggle='dropdown']" position="attributes">
